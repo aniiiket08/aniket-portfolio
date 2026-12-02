@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #F5F2E8;
+    --paper-grid: #D7E2DC;
+    --paper-edge: #E7E2D4;
+    --ink: #191713;
+    --ink-2: #4A463D;
+    --ballpoint: #2563EB;
+    --sticky: #FFD43B;
+    --passing: #30A46C;
+    --corrector: #E5484D;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-space-grotesk), sans-serif;
+    background-image: 
+      linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--sticky);
+    color: var(--ink);
+  }
+}
+
+/* Custom Utilities matching the reference site */
+.font-silkscreen {
+  font-family: var(--font-silkscreen), monospace;
+}
+
+.font-caveat {
+  font-family: var(--font-caveat), cursive;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.font-grotesk {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+/* Print shadow used across cards */
+.print-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(25, 23, 19, 1);
+}
+
+.print-shadow-grey {
+  box-shadow: 4px 4px 0px 0px #9CA3AF;
+}
+
+.print-shadow-sm {
+  box-shadow: 2px 2px 0px 0px rgba(25, 23, 19, 1);
+}
+
+.print-shadow-lg {
+  box-shadow: 6px 6px 0px 0px rgba(25, 23, 19, 1);
+}
+
+.print-shadow-sticky {
+  box-shadow: 3px 5px 12px -2px rgba(25, 23, 19, 0.15), 1px 2px 0px 0px rgba(25, 23, 19, 0.4);
+}
+
+/* Tape effect styling */
+.tape-top {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 24px;
+  background-color: rgba(245, 235, 175, 0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-left: 2px dashed rgba(200, 180, 120, 0.4);
+  border-right: 2px dashed rgba(200, 180, 120, 0.4);
+  z-index: 10;
+}
+
+.tape-corner-left {
+  position: absolute;
+  top: -10px;
+  left: -20px;
+  width: 70px;
+  height: 22px;
+  background-color: rgba(245, 235, 175, 0.75);
+  transform: rotate(-35deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* Rubber Stamp Styling */
+.rubber-stamp {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  text-transform: uppercase;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 2px solid;
+  letter-spacing: 0.1em;
+  transform: rotate(-4deg);
+  mask-image: radial-gradient(circle, black 70%, rgba(0,0,0,0.6) 100%);
+}
+
+.rubber-stamp-pass {
+  color: var(--passing);
+  border-color: var(--passing);
+}
+
+.rubber-stamp-red {
+  color: var(--corrector);
+  border-color: var(--corrector);
+}
+
+/* Red Hand-Drawn Loop SVG Animation */
+.workbench-circle-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawCircle 1.8s ease-in-out forwards;
+}
+
+@keyframes drawCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Swinging Badge Keyframe */
+@keyframes badge-swing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-swing {
+  transform-origin: top center;
+  animation: badge-swing 4s ease-in-out infinite;
+}
+
+/* Duck Waddles Bobbing */
+@keyframes waddles-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+.animate-waddles {
+  animation: waddles-bob 2.5s ease-in-out infinite;
+}
+
+/* Notebook Binder Holes */
+.binder-holes {
+  background-image: radial-gradient(circle, #D7E2DC 6px, transparent 7px);
+  background-size: 100% 40px;
+  background-position: 8px 16px;
+}
+
+/* Paper torn edge effect */
+.torn-edge {
+  background-image: radial-gradient(circle at 10px -5px, transparent 12px, #191713 13px);
+  background-size: 20px 20px;
+}
