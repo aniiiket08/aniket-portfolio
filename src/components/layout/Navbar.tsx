@@ -13,9 +13,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateOnScroll = () => {
+      rafId = null;
       const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 50);
+      const nextScrolled = scrollPosition > 50;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       const sections = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
       for (const section of sections) {
@@ -23,15 +27,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveTab(section);
+            setActiveTab((prev) => (prev === section ? prev : section));
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   const navItems = [
