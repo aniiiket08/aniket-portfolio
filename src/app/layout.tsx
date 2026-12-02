@@ -32,7 +32,6 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: 'Aniket Patil - Portfolio',
-  description: 'Portfolio of Aniket Patil: Computer Science & Engineering (AI) student, Applied AI Engineer, Computer Vision Researcher and Embedded Systems Builder.',
 };
 
 export default function RootLayout({
