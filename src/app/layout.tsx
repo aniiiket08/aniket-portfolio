@@ -1,31 +1,45 @@
 import type { Metadata } from 'next';
-import { Silkscreen, Caveat, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const silkscreen = Silkscreen({
-  weight: ['400', '700'],
-  subsets: ['latin'],
+const silkscreen = localFont({
+  src: [
+    { path: './fonts/silkscreen-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/silkscreen-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-silkscreen',
   display: 'swap',
 });
 
-const caveat = Caveat({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
+const caveat = localFont({
+  src: [
+    { path: './fonts/caveat-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/caveat-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/caveat-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/caveat-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-caveat',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/jetbrains-mono-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/jetbrains-mono-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-grotesk-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/space-grotesk-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-space-grotesk',
   display: 'swap',
 });
