@@ -1,6 +1,6 @@
 <div align="center">
 
-#Building things, mostly supervised by a cat.
+# Building things, mostly supervised by a cat.
 
 [portfolio](https://aniket08.vercel.app/) · [github](https://github.com/aniiiket08) · [linkedin](https://www.linkedin.com/in/aniiiket08/) · [x](https://x.com/AniketPatil08) · [instagram](https://www.instagram.com/aniiiket08) · [discord](https://discord.gg/XzKFT3Mq2)
 
