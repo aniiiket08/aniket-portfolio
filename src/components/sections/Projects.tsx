@@ -159,6 +159,8 @@ export const Projects: React.FC = () => {
                           src={project.image}
                           alt={project.title}
                           fill
+                          priority={index === 0}
+                          quality={85}
                           className="object-cover object-top"
                           sizes="(max-width: 768px) 100vw, 380px"
                         />

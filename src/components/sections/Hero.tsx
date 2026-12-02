@@ -12,7 +12,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCvModal }) => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex flex-col items-center justify-start pt-36 sm:pt-40 md:pt-44 pb-28 px-4 max-w-6xl mx-auto overflow-visible select-none text-center"
+      className="relative w-full min-h-screen flex flex-col items-center justify-start pt-16 sm:pt-32 md:pt-44 pb-28 px-4 max-w-6xl mx-auto overflow-visible select-none text-center"
     >
       {/* Intro Tag: // hello, world */}
       <motion.p

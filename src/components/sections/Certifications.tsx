@@ -359,7 +359,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ onSelectCert }) 
           className="group inline-flex items-center gap-2 bg-[#F5F2E8] hover:bg-[#E7E2D4] text-[#191713] border-2 border-[#191713] px-6 py-2.5 rounded-md font-mono text-xs sm:text-sm font-bold print-shadow hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer select-none"
         >
           <span>
-            {isExpanded ? 'Show less' : `View all certificates (${allCerts.length})`}
+            {isExpanded ? 'Show less' : 'View all certificates'}
           </span>
           {isExpanded ? (
             <ChevronUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />

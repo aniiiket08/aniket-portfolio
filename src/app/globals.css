@@ -13,6 +13,11 @@
     --corrector: #E5484D;
   }
 
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   body {
     background-color: var(--paper);
     color: var(--ink);
@@ -32,7 +37,25 @@
   }
 }
 
-/* Custom Utilities matching the reference site */
+/* Hide scrollbar for mobile horizontal dock */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 .font-silkscreen {
   font-family: var(--font-silkscreen), monospace;
 }

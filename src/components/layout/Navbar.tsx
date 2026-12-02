@@ -89,22 +89,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCvModal }) => {
       </header>
 
       {/* Mobile Sticky Bottom Dock */}
-      <div className="md:hidden fixed bottom-3 left-3 right-3 z-50 flex justify-center">
-        <div className="flex items-center justify-between w-full max-w-md bg-[#F5F2E8] border-2 border-[#191713] rounded-full px-2 py-1.5 print-shadow text-xs font-mono overflow-x-auto shadow-xl">
-          {navItems.slice(0, 5).map((item) => (
+      <div className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 flex justify-center">
+        <div className="flex items-center gap-1 w-full max-w-md bg-[#F5F2E8]/95 backdrop-blur-md border-2 border-[#191713] rounded-full px-2 py-1.5 print-shadow text-xs font-mono overflow-x-auto no-scrollbar shadow-xl">
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className={`px-2.5 py-1 rounded-full whitespace-nowrap ${
-                activeTab === item.id ? 'bg-[#FFD43B] font-bold' : 'text-[#191713]'
+              onClick={() => setActiveTab(item.id)}
+              className={`px-2.5 py-1.5 min-h-[34px] flex items-center rounded-full whitespace-nowrap transition-colors ${
+                activeTab === item.id ? 'bg-[#FFD43B] font-bold text-[#191713]' : 'text-[#191713]'
               }`}
             >
               {item.label}
             </a>
           ))}
           <button
+            type="button"
             onClick={onOpenCvModal}
-            className="px-2 py-1 bg-[#191713] text-[#F5F2E8] rounded-full font-bold ml-1 flex-shrink-0"
+            className="px-3 py-1.5 min-h-[34px] flex items-center bg-[#191713] text-[#F5F2E8] rounded-full font-bold ml-auto shrink-0 cursor-pointer"
           >
             cv
           </button>
