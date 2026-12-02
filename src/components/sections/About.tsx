@@ -403,6 +403,10 @@ export const About: React.FC = () => {
             className="relative w-full mb-6 filter drop-shadow-[3px_4px_3px_rgba(25,23,19,0.16)]"
             style={{ transform: 'rotate(0.3deg)' }}
           >
+            <Quote
+              className="absolute -top-3 left-4 z-10 text-[#2563EB] w-6 h-6 bg-[#F5F2E8] p-1 rounded-full border border-[#191713]/20 shadow-xs"
+              strokeWidth={2.5}
+            />
             <div
               className="relative w-full px-5 py-3.5 sm:px-6 sm:py-4 bg-[#FFD43B] text-[#191713]"
               style={{
@@ -413,10 +417,6 @@ export const About: React.FC = () => {
                 border: '1.5px solid rgba(25, 23, 19, 0.35)',
               }}
             >
-              <Quote
-                className="absolute -top-3 left-4 text-[#2563EB] w-5 h-5 bg-[#F5F2E8] px-0.5 rounded-full"
-                strokeWidth={2.5}
-              />
               <p
                 className="text-[1.2rem] md:text-[1.3rem] leading-relaxed tracking-[0.01em] text-[#191713]"
                 style={{ fontFamily: 'var(--font-caveat), cursive', fontWeight: 500 }}
